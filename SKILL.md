@@ -1,51 +1,75 @@
 ---
 name: mongolian-natural-speech-tts
-description: Write and fix Mongolian (Cyrillic) lines so an ElevenLabs text-to-speech voice sounds like a real person talking, not a textbook or a translation. Covers spoken word choice, sentence rhythm, particles, register (чи/та), how to write Latin letters and numbers, Eleven v4 audio tags, and A/B auditions of takes. Use it whenever you write or edit Mongolian narration, voiceover, ad copy, reel or short scripts, dialogue or any text that ElevenLabs (or another TTS) will speak. Also use it when a Mongolian AI voice "sounds robotic", "sounds off", "too formal" or "like Google Translate", and when choosing delivery tags, even if the user doesn't mention TTS by name.
+description: Write, lint, compile, and audition Mongolian (Cyrillic) lines so ElevenLabs (or other TTS) voices sound like a natural native speaker instead of a textbook or translation. Covers spoken register, sentence rhythm, particles, two-track caption vs. phonetic TTS spelling, Eleven v4 audio tags, language_code tuning, word-timestamp alignment, and A/B auditions. Use whenever writing or reviewing Mongolian narration, voiceover, ad copy, short-form video scripts (HyperFrames, Remotion, Reels, Shorts), dialogue, audiobooks, or voice app prompts — or whenever a Mongolian AI voice sounds robotic, formal, or mispronounced.
 ---
 
-# Mongolian natural speech for TTS
+# Mongolian Natural Speech for TTS
 
-The usual reason a Mongolian TTS voice sounds robotic is the **text, not the voice**. Lines written like a textbook or translated from English give the model nothing to perform: long chains of clauses, bookish verbs, English sentence shapes, bare endings with no particle. Fix the words first, then the delivery tags, then audition.
+The main reason a Mongolian TTS voice sounds robotic is **the text, not the voice**. Textbook clauses, translated English phrasing, unrounded Cyrillic `е` stems, and Russian-accented loanwords give the model nothing natural to perform. Fix the phrasing first, compile into a **two-track** output (clean on-screen captions + ear-tested TTS text), lint before spending credits, then audition by ear.
 
 ## Workflow
 
-1. **Pick the register from the audience** (it changes everything else):
-   - teenagers or students: an older sibling or tutor (ах/эгч). Drop the pronoun; use bare imperatives with softeners, and "let's" forms.
-   - parents or adults: «та», still spoken, short and warm, not official.
-   - comedy, friends, games: casual «чи», with slang allowed in the spoken sense. Still spell it in full Cyrillic (rule 10).
-2. **Write or rewrite each line** with the rules in `references/rules.md`. Read that file the first time in a session. It holds the 12 rules, the particle table, the red-flag phrasings and before/after examples.
-3. **Self-check every line** against the checklist below. Fix it before showing anyone.
-4. **Spell-check** the Cyrillic with any Mongolian spell checker you trust. It checks spelling only, not naturalness. For naturalness, a second reader helps: see `prompts/fluency-review.md`.
-5. **Add delivery tags.** Eleven v4 / v3 only; see `references/audio-tags.md`. One tag at the start of each line, chosen by the line's job: hook, explanation or question. Tags are performance input. Keep them out of on-screen text and captions.
-6. **Audition, don't argue.** When two wordings or tags compete, voice both with `scripts/tag_lab.py` and let the user listen. A line that sounds wrong under *every* tag has a wording problem; rewrite it instead of re-tagging.
-7. **A native speaker has the final say.** Rules are judgment calls. When a native reviewer's wording differs from these rules, theirs wins; note the difference so the rules can improve.
+1. **Pick one register and hold it:**
+   - **Youth / students / tutorials:** older-sibling tone (*ах/эгч*). Drop `та` and avoid repeating `чи`; use bare imperatives with softeners (`хар даа`), topic marker `чинь`, and inclusive "let's" forms (`нэмье`, `шалгаад үзье`).
+   - **Parents / general adults / formal apps:** warm, short `та` — conversational, never bureaucratic.
+   - **Friends / characters / comedy:** casual `чи`, with spoken contractions allowed on the TTS track (keep captions clean).
+2. **Write using the rules in `references/rules.md`.** Read it on first use in a session: it holds the 12 writing rules, phonetic respelling rules, particle budget, and red-flag calque table.
+3. **Use the two-track written format** so captions stay orthographic while TTS gets phonetic guidance:
+   ```text
+   [excited] Ердөө арван секундэд комментод бичээд {D|Ди} хувилбарыг шалгаад үзээрэй.
+   ```
+   - `[...]` delivery tags: sent to ElevenLabs v4/v3, automatically stripped from captions and timestamps.
+   - `{caption|voice}` inline overrides: left side renders on screen, right side goes to TTS, untouched by rules.
+   - Standard Mongolian words stay clean in your source; the compiler applies ear-tested respellings (`ердөө → йөрдөө`, `секундэд → сэкундэд`, `комментод → коммэнтод`, etc.).
+4. **Compile and lint offline (0 credits) before any API call:**
+   ```bash
+   python3 scripts/mnspeech.py compile "<written line>" --register tutor
+   # Or on a whole script file (one line per line), with an optional project overlay:
+   python3 scripts/mnspeech.py compile --file script.txt --rules project_rules.json --json
+   ```
+   Fix every `BLOCK` finding and review every `WARN` finding (`-чих-`, `…`, colons, `x-ийг`, `>12`-word clauses, standalone `-н` numbers, `зуунд хуваа-`, line-initial `[slow]` tags, etc.).
+5. **Spell-check & second-reader pass:** Run a Mongolian spell checker on the **caption** track (not the phonetic TTS track). For longer or high-stakes scripts, run `prompts/fluency-review.md`.
+6. **Add Eleven v4 delivery tags & API settings** (see `references/audio-tags.md`):
+   - One vocal-quality tag at the start of each line matched to its job (hook, body, question, character beat). Never put `[slow]` / `[drawn out]` at the start of a line.
+   - Test `"language_code": "en"` (`--language-code en`) on new voices — it often fixes mispronounced Mongolian words and reduces synthetic accent drift.
+   - Use `previous_text` / `next_text` (`--context`) across sequential lines for smoother prosody.
+   - For video/caption sync (HyperFrames, Remotion, subtitles), use `/with-timestamps` (`--with-timestamps`) and strip `[...]` tokens before aligning cues.
+7. **Quote credits & audition by ear (never argue in text):**
+   ```bash
+   # Preview compiled lines, lint warnings, and exact character cost (0 credits):
+   python3 scripts/tag_lab.py --voice <VOICE_ID> --round examples/round-tags.json --compile --dry-run
 
-## Self-check (every line)
+   # Voice only after the user approves the character count; opens local review page with --review:
+   python3 scripts/tag_lab.py --voice <VOICE_ID> --round examples/round-tags.json --compile --with-timestamps --out ./tag-lab --review
+   ```
+   A line that sounds wrong under *every* tag has a **wording** problem — rewrite it instead of re-tagging.
+8. **Native speaker overrides everything:** Rules are strong defaults, not law. When a native listener prefers another wording, theirs wins — log the verdict (`review` page) and update your project's overlay rules (`--rules`) only after explicit approval.
 
-- About 5–8 words between full stops or «—». Long sentences are split.
-- No «…» (sounds hesitant and can glitch). No colons. Pauses come from «.» and «—» only.
-- No hyphenated case endings on Latin letters (`x-ийг`). Restructure instead: «x ч биш, y ч биш», «x, игрек хоёрыг».
-- At most one end-particle per line. «шүү» or «шүү дээ» at most once per script.
-- No passives, no nominalizations, no bureaucratic verbs (гүйцэтгэх, хэрэгжүүлэх, тодорхойлох).
-- No «асуулт … асууж байна» or other English calques.
-- Every -чих- form has a plain fallback, because some voices mispronounce it. Audition them.
-- Numbers are written as words. No chat spellings (бна, шд, бз).
-- Number forms: standalone when the number stands alone («хорь нэмээд»), the -н form only before a noun («хорин хувь»). Easy to miss in dialogue and arithmetic lines.
-- The meaning is unchanged from the source. This matters most for math, facts and claims.
+## Fast Self-Check (Every Line)
 
-## Letters, numbers and mixed English
+- **5–8 words** between `.` or `—` (never >12 words in one clause).
+- **No `…` or colons** for pauses (v4 has no SSML `<break>`; use `.` and `—`).
+- **No hyphenated case endings on bare Latin letters** (`x-ийг` → `x, игрек хоёрыг`).
+- **Numbers spelled as words** in the right form: standalone (`хорь`, `дал`, `ная`) vs. pre-noun `-н` (`хорин хувь`, `далан градус`).
+- **At most 1 end-particle per line;** `шүү` / `шүү дээ` at most once per script.
+- **No passives, nominalizations, bureaucratic verbs, or English calques.**
+- **Every `-чих-` form has a plain fallback** ready to audition.
+- **Captions and TTS are separated:** clean standard Cyrillic on screen, phonetic respellings + tags in TTS only.
 
-- **Latin letters inside Mongolian lines:** what works differs by voice, so audition it. Tested on one Eleven v4 voice: a plain Latin **x** worked, and «икс» was mangled. Plain **y** sounded wrong, and writing **«игрек»** fixed it. Start there for a new voice and confirm with one audition.
-- **English sentences** (worked examples, quotes) stay in English with Latin letters. Short English loanwords that Mongolians really say (апп, коммент, IELTS, SAT) are fine inside Mongolian.
-- **Spell out numbers** in words, in the case the sentence needs («наймд хуваахаар», «гучин нэг»).
-- **Latin acronyms read as letters** (A, B): spell them the way they're said, «Эй», «Би».
+## Output Format When Writing or Rewriting Scripts
 
-## Output format when rewriting
+For each line provide:
+1. **Original → Written (with `{caption|voice}` if needed) → Brief reason** (citing the rule). Offer two options when the choice is genuinely open.
+2. A clean **two-track block** (or JSON) separating:
+   - **TTS input** (compiled with tags and phonetic respellings)
+   - **On-screen caption** (clean Cyrillic, zero tags)
+3. **Lint output** from `scripts/mnspeech.py compile` and an estimated character count before any TTS call.
 
-For each line give: **the original → the rewrite → a short reason** (which rule). Give two options where the choice is genuinely open. Then give the TTS input lines, with tags, as a copy-ready block, separate from the clean caption text.
+## Bundled Files
 
-## Files
-
-- `references/rules.md`: the 12 rules with the reason for each, the particle table, red-flag phrasings and before/after examples. Read it before writing.
-- `references/audio-tags.md`: how v4 tags behave, tested results per voice, and how to run a tag test. Read it before tagging, and add new test results to it.
-- `scripts/tag_lab.py`: voices lines × tags (or several wordings) and builds one HTML page to compare by ear. It caches by input text, so re-runs only pay for new takes. Run `python scripts/tag_lab.py --help`.
+- `references/rules.md` — 12 spoken writing rules, phonetic TTS respellings, phonological traps, particle table, before/after examples.
+- `references/audio-tags.md` — Eleven v4 tags across narrator & dialogue roles, `language_code: "en"`, timestamp alignment, and seamless voice-bridge loops.
+- `mnspeech/` + `data/rules.core.json` — stdlib-only compiler, linter, event logger, and local verdict reviewer (`python3 scripts/mnspeech.py --help`).
+- `scripts/tag_lab.py` — cached ElevenLabs audition & timestamp-manifest builder (`--compile`, `--dry-run`, `--language-code`, `--with-timestamps`, `--review`).
+- `prompts/fluency-review.md` — second-reader fluency prompt.
+- `examples/` — sample tag round, wording round, and project overlay rules template (`rules.project.example.json`).

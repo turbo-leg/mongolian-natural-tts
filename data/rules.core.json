@@ -1,0 +1,1226 @@
+{
+  "description": "General Mongolian text-to-speech rules (written -> spoken respellings, pronunciation traps, and clause-length lint).",
+  "rules": [
+    {
+      "id": "core:respell-baina-shuu-dee",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "байна шүү дээ",
+      "spoken": "байншт",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Байншт гэж байншт байна.",
+          "caption": "Байна шүү дээ гэж байна шүү дээ байна."
+        },
+        {
+          "from_spoken": "Байншдээ гэж байншдээ байна.",
+          "caption": "Байна шүү дээ гэж байна шүү дээ байна."
+        },
+        {
+          "from_spoken": "Байнштээ гэж байнштээ байна.",
+          "caption": "Байна шүү дээ гэж байна шүү дээ байна."
+        }
+      ],
+      "alt": [
+        "байншдээ",
+        "байнштээ"
+      ]
+    },
+    {
+      "id": "core:respell-boloo-shuu-dee",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "болоо шүү дээ",
+      "spoken": "болоошт",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Болоошт гэж болоошт байна.",
+          "caption": "Болоо шүү дээ гэж болоо шүү дээ байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-temdgiig-n",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "тэмдгийг нь",
+      "spoken": "тэмдгийн",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Тэмдгийн гэж тэмдгийн байна.",
+          "caption": "Тэмдгийг нь гэж тэмдгийг нь байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-nemchikhsen",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "нэмчихсэн",
+      "spoken": "нэмцэн",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Нэмцэн гэж нэмцэн байна.",
+          "caption": "Нэмчихсэн гэж нэмчихсэн байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-anduurchikhsan",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "андуурчихсан",
+      "spoken": "андуурцан",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Андуурцан гэж андуурцан байна.",
+          "caption": "Андуурчихсан гэж андуурчихсан байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-bodchikhson",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "бодчихсон",
+      "spoken": "бодцон",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Бодцон гэж бодцон байна.",
+          "caption": "Бодчихсон гэж бодчихсон байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-martchikhsan",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "мартчихсан",
+      "spoken": "мартцан",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Мартцан гэж мартцан байна.",
+          "caption": "Мартчихсан гэж мартчихсан байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-solchikhson",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "written": "сольчихсон",
+      "spoken": "солицон",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Солицон гэж солицон байна.",
+          "caption": "Сольчихсон гэж сольчихсон байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yes",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "ес",
+      "spoken": "йөс",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Ес гэж ес байна.",
+          "spoken": "Йөс гэж йөс байна."
+        },
+        {
+          "from_spoken": "Йөс гэж йөс байна.",
+          "caption": "Ес гэж ес байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yesun",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "есөн",
+      "spoken": "йөсөн",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Есөн гэж есөн байна.",
+          "spoken": "Йөсөн гэж йөсөн байна."
+        },
+        {
+          "from_spoken": "Йөсөн гэж йөсөн байна.",
+          "caption": "Есөн гэж есөн байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yesiig",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "есийг",
+      "spoken": "йөсийг",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Есийг гэж есийг байна.",
+          "spoken": "Йөсийг гэж йөсийг байна."
+        },
+        {
+          "from_spoken": "Йөсийг гэж йөсийг байна.",
+          "caption": "Есийг гэж есийг байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yesdugeer",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "есдүгээр",
+      "spoken": "йөсдүгээр",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Есдүгээр гэж есдүгээр байна.",
+          "spoken": "Йөсдүгээр гэж йөсдүгээр байна."
+        },
+        {
+          "from_spoken": "Йөсдүгээр гэж йөсдүгээр байна.",
+          "caption": "Есдүгээр гэж есдүгээр байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yerduu",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "ердөө",
+      "spoken": "йөрдөө",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Ердөө гэж ердөө байна.",
+          "spoken": "Йөрдөө гэж йөрдөө байна."
+        },
+        {
+          "from_spoken": "Йөрдөө гэж йөрдөө байна.",
+          "caption": "Ердөө гэж ердөө байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yeruusuu",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "ерөөсөө",
+      "spoken": "йөрөөсөө",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Ерөөсөө гэж ерөөсөө байна.",
+          "spoken": "Йөрөөсөө гэж йөрөөсөө байна."
+        },
+        {
+          "from_spoken": "Йөрөөсөө гэж йөрөөсөө байна.",
+          "caption": "Ерөөсөө гэж ерөөсөө байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-yerunkhii",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "ерөнхий",
+      "spoken": "йөрөнхий",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Ерөнхий гэж ерөнхий байна.",
+          "spoken": "Йөрөнхий гэж йөрөнхий байна."
+        },
+        {
+          "from_spoken": "Йөрөнхий гэж йөрөнхий байна.",
+          "caption": "Ерөнхий гэж ерөнхий байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-kilomyetr",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "километр",
+      "spoken": "килмэтр",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Километр гэж километр байна.",
+          "spoken": "Килмэтр гэж килмэтр байна."
+        },
+        {
+          "from_spoken": "Килмэтр гэж килмэтр байна.",
+          "caption": "Километр гэж километр байна."
+        },
+        {
+          "from_spoken": "Килмэтэр гэж килмэтэр байна.",
+          "caption": "Километр гэж километр байна."
+        },
+        {
+          "from_spoken": "Киломэтр гэж киломэтр байна.",
+          "caption": "Километр гэж километр байна."
+        }
+      ],
+      "alt": [
+        "килмэтэр",
+        "киломэтр"
+      ]
+    },
+    {
+      "id": "core:respell-kilomyetriin",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "километрийн",
+      "spoken": "килмэтрийн",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Километрийн гэж километрийн байна.",
+          "spoken": "Килмэтрийн гэж килмэтрийн байна."
+        },
+        {
+          "from_spoken": "Килмэтрийн гэж килмэтрийн байна.",
+          "caption": "Километрийн гэж километрийн байна."
+        },
+        {
+          "from_spoken": "Киломэтрийн гэж киломэтрийн байна.",
+          "caption": "Километрийн гэж километрийн байна."
+        }
+      ],
+      "alt": [
+        "киломэтрийн"
+      ]
+    },
+    {
+      "id": "core:respell-syekund",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "секунд",
+      "spoken": "сэкунд",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Сэкунд гэж сэкунд байна.",
+          "caption": "Секунд гэж секунд байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-syekunded",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "секундэд",
+      "spoken": "сэкундэд",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Секундэд гэж секундэд байна.",
+          "spoken": "Сэкундэд гэж сэкундэд байна."
+        },
+        {
+          "from_spoken": "Сэкундэд гэж сэкундэд байна.",
+          "caption": "Секундэд гэж секундэд байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-kommyentod",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "комментод",
+      "spoken": "коммэнтод",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Комментод гэж комментод байна.",
+          "spoken": "Коммэнтод гэж коммэнтод байна."
+        },
+        {
+          "from_spoken": "Коммэнтод гэж коммэнтод байна.",
+          "caption": "Комментод гэж комментод байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-kommyent",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "коммент",
+      "spoken": "коммэнт",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Коммэнт гэж коммэнт байна.",
+          "caption": "Коммент гэж коммент байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-myessyejeer",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "мессежээр",
+      "spoken": "мэссэжээр",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Мессежээр гэж мессежээр байна.",
+          "spoken": "Мэссэжээр гэж мэссэжээр байна."
+        },
+        {
+          "from_spoken": "Мэссэжээр гэж мэссэжээр байна.",
+          "caption": "Мессежээр гэж мессежээр байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-tyempyeratur",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "температур",
+      "spoken": "тэмпэратур",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Тэмпэратур гэж тэмпэратур байна.",
+          "caption": "Температур гэж температур байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-tyekhnik",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "техник",
+      "spoken": "тэхник",
+      "match": "word",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Тэхник гэж тэхник байна.",
+          "caption": "Техник гэж техник байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-bodoj-baina-uu",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "бодож байна уу",
+      "spoken": "бодожийнуу",
+      "match": "word",
+      "reversible": true,
+      "reason": "Standard spelling is misread by the voice; this spelling was approved by ear.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Бодож байна уу гэж бодож байна уу байна.",
+          "spoken": "Бодожийнуу гэж бодожийнуу байна."
+        },
+        {
+          "from_spoken": "Бодожийнуу гэж бодожийнуу байна.",
+          "caption": "Бодож байна уу гэж бодож байна уу байна."
+        }
+      ]
+    },
+    {
+      "id": "core:respell-tegshitgel",
+      "kind": "respell",
+      "status": "active",
+      "auto": false,
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "тэгшитгэл",
+      "spoken": "тэгштгэл",
+      "match": "stem",
+      "reversible": true,
+      "reason": "Ear-verified phonetic spelling for natural pronunciation.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "from_spoken": "Тэгштгэлээ гэж тэгштгэл байна.",
+          "caption": "Тэгшитгэлээ гэж тэгшитгэл байна."
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-ye-rounded-stem",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b[Ее](?:с|сөн|сийг|сдүгээр|рдөө|рөөсөө|рөнхий)\\b",
+      "reason": "ElevenLabs reads initial 'е-' as unrounded Russian [je] ('йэсөн', 'йэрдөө') instead of Khalkha rounded [jɵ].",
+      "suggest": "Use 'йөс / йөсөн / йөсийг / йөрдөө / йөрөөсөө' in TTS track (line[2]) while keeping 'е-' in caption track (line[3]).",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Есөн ном байна.",
+          "hit": true
+        },
+        {
+          "text": "Йөсөн ном байна.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-ye-loanword",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b\\w*(?:километр|секунд|коммент|мессеж|температур|техник)\\w*\\b",
+      "reason": "Loanword 'е/о' triggers Russian vowel reduction and accent drift.",
+      "suggest": "Use 'килмэтр / килмэтрийн / сэкундэд / коммэнтод / мэссэжээр' in TTS track (line[2]).",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Хариугаа комментод бичээрэй.",
+          "hit": true
+        },
+        {
+          "text": "Хариугаа коммэнтод бичээрэй.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-m-ch-bish-collision",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "[а-яөүё]+м\\s+ч\\s+биш",
+      "reason": "Labial '-м' + 'ч биш' causes ElevenLabs v4 to clip or swallow 'ч' (e.g. 'ном ч биш').",
+      "suggest": "Insert 'гэдэг': '... гэдэг ч буруу, ... гэдэг ч буруу байх нь ээ.'",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Жаран ном ч биш.",
+          "hit": true
+        },
+        {
+          "text": "Жаран ном гэдэг ч буруу.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-genitive-ard-urd",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b[А-ЯӨҮЁ][а-яөүё]+(?:ын|ийн)\\s+(?:ард|урд)\\b",
+      "reason": "Proper-noun genitive '-ын/-ийн' + 'ард/урд' slurs across the vowel boundary (e.g. 'Батын ард').",
+      "suggest": "Restructure with pronoun/postposition: 'Түүний урд ..., харин хойно нь ...'",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Батын ард таван хүн.",
+          "hit": true
+        },
+        {
+          "text": "Харин хойно нь таван хүн.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-line-initial-slow-tag",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "^\\s*\\[[^\\]]*(?:slow|drawn out)[^\\]]*\\]",
+      "reason": "Putting [slowing down] or [low, slow, drawn out] at the start of a line drags the entire sentence.",
+      "suggest": "Start the line with an attitude tag ([doubtful], [conversational]) and place [low, slow, drawn out] inline right before the single stretched word.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "[slowing down] Юм авцаан.",
+          "hit": true
+        },
+        {
+          "text": "[doubtful] Юм [low, slow, drawn out] авцаааа.",
+          "hit": false
+        }
+      ],
+      "on": "raw"
+    },
+    {
+      "id": "core:avoid-over-enunciated-baina-shuu-dee",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn",
+        "register": "casual"
+      },
+      "pattern": "\\bбайна\\s+шүү\\s+дээ\\b",
+      "reason": "Full 'байна шүү дээ' in casual dialogue sounds over-enunciated.",
+      "suggest": "Use 'байншт' in the TTS track (line[2]) and keep 'байна шүү дээ' in the caption track (line[3]).",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Мартсан байна шүү дээ.",
+          "hit": true
+        },
+        {
+          "text": "Мартцан байншт.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-accusative-possessive-g-n",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b[А-Яа-яЁёӨөҮү]+(?:ийг|ыг)\\s+нь\\b",
+      "reason": "Accusative '-ийг/-ыг' + 'нь' is pronounced with a hard velar 'г' stop by ElevenLabs ('тэмдгийг нь' -> 'temdgiig n'), whereas native speakers elide 'г' and fuse it into '-ийн/-ын' ('тэмдгийн', 'утгын').",
+      "suggest": "In casual/spoken TTS lines (line[2]), write fused '-ийн/-ын' (e.g. 'тэмдгийн') and keep '-ийг нь/-ыг нь' in the caption track (line[3]).",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Тэмдгийг нь соль.",
+          "hit": true
+        },
+        {
+          "text": "Тэмдгийн соль.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-zuund-vs-zuud-divide",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\bзуунд\\s+хуваа",
+      "reason": "'зуунд' is the dative of 'зуун' ('century'), so 'зуунд хуваана' sounds unnatural; the dative of the number 'зуу' (100) is 'зууд'.",
+      "suggest": "Use 'зууд хуваана' (not 'зуунд хуваана') when dividing by 100.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Тэгээд зуунд хуваана.",
+          "hit": true
+        },
+        {
+          "text": "Тэгээд зууд хуваана.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-chikh-suffix",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b[А-Яа-яЁёӨөҮү]+чих[а-яөүё]+\\b",
+      "reason": "ElevenLabs v4 frequently mispronounces '-чих-' suffixes.",
+      "suggest": "Use '-аад/-ээд', plain '-сон/-сэн', or a spoken '-ц-' contraction (e.g. нэмцэн / мартцан) and audition.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Би мартчихсан.",
+          "hit": true
+        },
+        {
+          "text": "Би мартцан.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-textbook-baina-uu",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "\\b\\w+ж байна уу\\b",
+      "reason": "Textbook '-ж байна уу' sounds stiff in speech; people contract it (e.g. 'бодожийнуу').",
+      "suggest": "Ask the native speaker for the spoken form, audition it, and write it in the TTS track only; keep the standard spelling in captions. Confirmed so far: бодож байна уу -> бодожийнуу.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Оройтсон гэж бодож байна уу?",
+          "hit": true
+        },
+        {
+          "text": "Оройтсон гэж бодожийнуу?",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:structure-long-clause",
+      "kind": "structure",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "check": "clause_words",
+      "max": 12,
+      "reason": "Long clauses (>12 words between stops) flatten pitch into a monotone.",
+      "suggest": "Split with \".\" or \"—\" into 5–8 word phrases.",
+      "source": "mn_speech.py",
+      "evidence": [],
+      "tests": [
+        {
+          "text": "үг үг үг үг үг үг үг үг үг үг үг үг үг.",
+          "hit": true
+        },
+        {
+          "text": "Богино өгүүлбэр байна.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:respell-myanga-naya",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 60,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "мянга ная",
+      "spoken": "мянганая",
+      "match": "word",
+      "reversible": true,
+      "reason": "«Мянга ная» as two words got the wrong stress; one word was right. The digits «1080» were mispronounced.",
+      "source": "ear-tested on eleven_v4",
+      "proven_on": {
+        "model": "eleven_v4",
+        "role": "narrator-mn"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "written": "Мянга ная ч биш.",
+          "spoken": "Мянганая ч биш."
+        },
+        {
+          "from_spoken": "Мянганая ч биш.",
+          "caption": "Мянга ная ч биш."
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-n-form-number-alone",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "(?i)(?<![А-Яа-яӨөҮүЁё])(?:арван|хорин|гучин|дөчин|тавин|жаран|далан|наян|ерэн|зуун)\\s+(?:ч\\s+биш|гэдэг)(?![А-Яа-яӨөҮүЁё])",
+      "reason": "A number with nothing after it takes its standalone form (ная, жар, дал, зуу); the -н form is only for before a noun. Native correction: «мянга ная ч биш», not «мянга наян ч биш».",
+      "suggest": "Use the standalone form (наян → ная, жаран → жар, зуун → зуу), or add the noun («наян километр ч биш»).",
+      "source": "native speaker correction; rules.md rule 10",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Мянга наян ч биш.",
+          "hit": true
+        },
+        {
+          "text": "Жаран гэдэг ч буруу.",
+          "hit": true
+        },
+        {
+          "text": "Жаран ном гэдэг ч буруу.",
+          "hit": false
+        },
+        {
+          "text": "Мянга ная ч биш.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-ellipsis",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "(?:…|\\.\\.\\.)",
+      "reason": "Ellipsis sounds hesitant and causes audio glitches in ElevenLabs v4.",
+      "suggest": "Replace \"…\" or \"...\" with a clean full stop \".\" or em dash \"—\".",
+      "source": "rules.md rule 3",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Тэгээд… хариу нь тав.",
+          "hit": true
+        },
+        {
+          "text": "Тэгээд... хариу нь тав.",
+          "hit": true
+        },
+        {
+          "text": "Тэгээд — хариу нь тав.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-latin-hyphen-case",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "(?<![0-9A-Za-zА-Яа-яЁёӨөҮү])[A-Za-z]-[а-яөүёА-ЯӨҮЁ]+",
+      "reason": "Hyphenated Mongolian case endings attached to a bare Latin letter (e.g. \"x-ийг\") cause mid-word pauses and language switches.",
+      "suggest": "Keep Latin letters bare and move the case onto a following word (e.g. \"x, игрек хоёрыг\"), or spell the letter name.",
+      "source": "rules.md rule 9",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Энд x-ийг олох хэрэггүй.",
+          "hit": true
+        },
+        {
+          "text": "Энд x, игрек хоёрыг тус тусад нь олох хэрэггүй.",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "core:avoid-colon-pause",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "pattern": "(?<!\\d):(?!\\d)",
+      "reason": "Colons produce choppy pauses in ElevenLabs v4; use full stops or em dashes instead.",
+      "suggest": "Split into two short sentences with \".\" or use \"—\".",
+      "source": "rules.md rule 3",
+      "proven_on": {
+        "model": "eleven_v4"
+      },
+      "evidence": [],
+      "tests": [
+        {
+          "text": "Тоонуудыг нь хар: гурав, тав.",
+          "hit": true
+        },
+        {
+          "text": "Орой 19:30 цагт эхэлнэ.",
+          "hit": false
+        },
+        {
+          "text": "Тоонуудыг нь хар даа. Гурав, тав.",
+          "hit": false
+        }
+      ]
+    }
+  ]
+}

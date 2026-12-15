@@ -1,0 +1,56 @@
+{
+  "description": "Example project-specific overlay rules. Pass with --rules examples/rules.project.example.json to layer brand names, slang, or voice-specific fixes on top of data/rules.core.json.",
+  "rules": [
+    {
+      "id": "project:respell-brand-example",
+      "kind": "respell",
+      "status": "active",
+      "auto": true,
+      "priority": 60,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "Google",
+      "spoken": "Гүүгл",
+      "match": "word",
+      "reversible": true,
+      "reason": "Example: keep Latin brand spelling in captions while guiding Cyrillic phonetic pronunciation in TTS.",
+      "source": "example template",
+      "tests": [
+        {
+          "written": "Google дээр хайгаад үзээрэй.",
+          "spoken": "Гүүгл дээр хайгаад үзээрэй."
+        },
+        {
+          "from_spoken": "Гүүгл дээр хайгаад үзээрэй.",
+          "caption": "Google дээр хайгаад үзээрэй."
+        }
+      ]
+    },
+    {
+      "id": "project:avoid-voice-specific-trap",
+      "kind": "avoid",
+      "status": "active",
+      "severity": "warn",
+      "priority": 50,
+      "scope": {
+        "lang": "mn"
+      },
+      "written": "тайван",
+      "match": "word",
+      "reason": "Some voices pronounce 'тайван' like 'Taiwan'. Include this in your project rules if your chosen voice triggers it.",
+      "suggest": "Use 'санаа амар' or 'амар тайван' and audition.",
+      "source": "example template",
+      "tests": [
+        {
+          "text": "Тайван байгаарай.",
+          "hit": true
+        },
+        {
+          "text": "Санаа амар байгаарай.",
+          "hit": false
+        }
+      ]
+    }
+  ]
+}
