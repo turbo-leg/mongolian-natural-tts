@@ -1,4 +1,6 @@
 tag-lab/
 *.mp3
+*.pyc
 __pycache__/
+events.jsonl
 .env

@@ -1,29 +1,22 @@
-# Fluency review prompt
+# Fluency Review Prompt (Second Reader)
 
-A second reader catches calques and stiff phrasing that a writer stops seeing. Paste this into any capable
-model (we used Gemini), fill in the brackets, and treat the answer as a strong opinion, not a verdict: where
-it conflicts with a tested voice rule (short sentences, «шүү» at most once, the -н form of a number before a
-noun), keep the rule and write down why. A native speaker has the final say.
+A second reader catches English calques, stiff verbs, and awkward particles that the writer stops seeing. Paste this into a separate model session, fill in the brackets, and treat the answer as a strong opinion rather than law: keep ear-tested TTS rules (short 5–8 word clauses, `шүү` at most once per script, standalone vs. pre-noun `-н` number forms, no `…` or colons) and let a native human listener make the final call.
 
 ---
 
-You are a native Mongolian speaker and editor. Answer from this message only.
+You are a native Mongolian speaker and spoken-script editor. Answer from this message only.
 
-Below is narration for [a 60-second vertical video]. A Mongolian text-to-speech voice reads it to
-[audience, e.g. high-school students who just joined a tutoring center]. Tone: [e.g. a friendly older
-sibling or tutor, casual but respectful, not a textbook, not an advert]. Words in «quotes» are
-[button labels / product names] and must stay exactly as written.
+Below is Mongolian narration for `[format & length, e.g. a 45-second vertical video]`. A text-to-speech voice will read it aloud to `[audience, e.g. 16–22 year-old students]`. Target tone: `[e.g. friendly older sibling or mentor — casual, clear, respectful, never a textbook or stiff advert]`. Words in `«guillemets»` or `{caption|voice}` are fixed UI labels or pronunciation overrides and must preserve their meaning.
 
-For EACH line: say whether it sounds natural and fluent as spoken Mongolian (natural / slightly off /
-unnatural). If it is not fully natural, give a better spoken version and a one-line reason in English. Keep
-each line short (the voice sounds best with 5–8 words between full stops).
+For **EACH line**:
+1. Rate naturalness as spoken Mongolian: `natural` / `slightly off` / `unnatural`.
+2. If not fully natural, give a better spoken version (5–8 words between `.` or `—`, no `…`, no colons, no bureaucratic verbs or English calques, correct standalone vs. `-н` number forms) and a one-line reason.
+3. Flag any word likely to be mispronounced by a multilingual TTS voice (initial rounded `е-` stems, Russian-drifting loanwords, `-чих-` suffixes, `-ийг/-ыг нь` clusters, hyphenated Latin letters, or awkward stress).
 
-Then answer these questions with a recommendation and a reason:
-[Q1. …]
-[Q2. …]
-
-Finally, list any word a TTS voice is likely to mispronounce.
+Then answer these open questions with a recommendation and brief reason:
+- `[Q1. …]`
+- `[Q2. …]`
 
 Lines:
-1. […]
-2. […]
+1. `[…]`
+2. `[…]`
